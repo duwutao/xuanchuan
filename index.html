@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>征战汉末｜骑马与砍杀简易手机版</title>
-<meta name="description" content="《征战汉末》微信小游戏：骑马与砍杀简易手机版。扫码即玩，招兵买马、招募名将、排兵布阵、攻城略地，五剧本东汉末年策略经营。">
+<meta name="description" content="《征战汉末》微信小游戏：骑马与砍杀简易手机版。扫码或微信搜索「征战汉末」即玩，招兵买马、招募名将、排兵布阵、攻城略地，五剧本东汉末年策略经营。">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 :root{
@@ -168,6 +168,42 @@ section{padding:80px 0}
 .qr-panel{animation:rise .7s .2s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* ===== 底部二维码 ===== */
+.bottom-qr{padding:64px 0 58px;background:linear-gradient(180deg,#120e0b 0%,#0c0a08 100%);border-top:1px solid var(--line)}
+.bq-box{max-width:560px;margin:0 auto;text-align:center}
+.bq-card{display:inline-flex;align-items:center;gap:24px;text-align:left;padding:20px 24px;border-radius:18px;background:linear-gradient(160deg,rgba(255,248,232,.98),rgba(235,217,185,.97));color:#2b1c0e;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,238,196,.5)}
+.bq-frame{flex:none;width:168px;padding:7px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(90,55,22,.12),0 8px 18px rgba(71,43,17,.15)}
+.bq-frame img{width:100%;height:auto;aspect-ratio:1;border-radius:6px;object-fit:contain}
+.bq-info h3{font-family:var(--serif);font-weight:900;font-size:22px;margin:0;color:#2d1a0b;letter-spacing:.03em}
+.bq-info p{margin:8px 0 0;font-size:13px;line-height:1.75;color:#6a4524}
+.bq-info p b{color:#a73122}
+.bq-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.save-qr-btn{cursor:pointer;min-height:42px;padding:0 18px;border-radius:9px;border:1px solid transparent;font-weight:700;font-size:13.5px;color:#2a1708;background:linear-gradient(180deg,#f8dfa7,#dfa94c);box-shadow:0 8px 20px rgba(223,169,76,.25)}
+.save-qr-btn:active{transform:translateY(1px)}
+.bq-search{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;border-radius:99px;border:1px solid rgba(154,93,37,.35);background:rgba(154,93,37,.08);font-size:13px;color:#6a4524}
+.bq-search b{color:#a73122;font-weight:700}
+.bq-tip{margin:12px 0 0;font-size:12px;color:#87633f}
+
+/* 图片保存预览层（微信/手机浏览器不支持直接下载时，引导长按保存） */
+.save-mask{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,4,3,.82);backdrop-filter:blur(6px)}
+.save-mask.show{display:flex}
+.save-panel{width:min(100%,330px);padding:20px;border-radius:18px;background:#f6e9cf;color:#2b1c0e;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.save-panel img{width:220px;height:220px;max-width:100%;margin:0 auto;border-radius:10px;background:#fff}
+.save-panel h4{margin:12px 0 0;font-family:var(--serif);font-size:19px;color:#2d1a0b}
+.save-panel p{margin:8px 0 0;font-size:13px;line-height:1.7;color:#6a4524}
+.save-panel p b{color:#a73122}
+.save-close{margin-top:14px;cursor:pointer;min-height:40px;padding:0 20px;border-radius:8px;border:1px solid rgba(90,55,22,.25);background:rgba(90,55,22,.08);color:#4a2c12;font-weight:700;font-size:13px}
+
+@media (max-width:640px){
+  .bottom-qr{padding:46px 0 42px}
+  .bq-card{display:block;padding:18px 16px;width:100%}
+  .bq-frame{width:150px;margin:0 auto 12px}
+  .bq-info{text-align:center}
+  .bq-info h3{font-size:20px}
+  .bq-actions{justify-content:center}
+  .save-qr-btn{flex:1;min-width:170px;min-height:46px;font-size:14px}
+}
+
 /* ===== 响应式 ===== */
 @media (max-width:960px){
   .hero-inner{grid-template-columns:1fr;gap:30px}
@@ -266,7 +302,7 @@ section{padding:80px 0}
         <span class="point"><b>5</b>大剧本</span>
         <span class="point"><b>中国全图</b>自由行军</span>
         <span class="point"><b>名将</b>技能与阵法</span>
-        <span class="point"><b>微信</b>扫码即玩</span>
+        <span class="point"><b>微信</b>扫码或搜索「征战汉末」</span>
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#qr">微信扫码开玩 ↓</a>
@@ -281,7 +317,7 @@ section{padding:80px 0}
         <div class="qr-frame">
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DYRpbuqCUoEsg2xX92hcSAdlnZb" alt="《征战汉末》微信小游戏二维码" width="360" height="360">
         </div>
-        <div class="qr-caption">打开微信「扫一扫」对准二维码<br><b>长按图片也可识别</b></div>
+        <div class="qr-caption">微信「扫一扫」扫码，或搜索「征战汉末」<br><b>长按图片也可识别 / 保存</b></div>
         <div class="qr-foot"><span class="wx-dot">微</span>微信小游戏 · 扫码即玩</div>
       </div>
       <p class="qr-note">保存本页或截图二维码，<span>发给好友一起开战</span></p>
@@ -416,7 +452,7 @@ section{padding:80px 0}
 <section class="cta">
   <div class="wrap cta-inner">
     <h2>现在就扫码，进东汉末年闯一闯</h2>
-    <p>打开微信扫一扫，或长按上方二维码，直接进入《征战汉末》微信小游戏。也可以复制本页链接，发给朋友一起开局。</p>
+    <p>打开微信「扫一扫」扫描下方二维码，或在微信搜索「征战汉末」直接进入小游戏。也可以复制本页链接，发给朋友一起开局。</p>
     <div class="cta-actions">
       <a class="btn btn-primary" href="#qr">回到二维码 ↑</a>
       <button class="btn btn-ghost" type="button" id="copyBottom">复制本页链接分享</button>
@@ -424,6 +460,26 @@ section{padding:80px 0}
   </div>
 </section>
 </main>
+
+<!-- ===== 底部二维码 ===== -->
+<section class="bottom-qr" id="bottomQr" aria-label="底部二维码">
+  <div class="wrap bq-box">
+    <div class="bq-card">
+      <div class="bq-frame">
+        <img class="qr-src" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DYRpbuqCUoEsg2xX92hcSAdlnZb" alt="《征战汉末》微信小游戏二维码" width="360" height="360" loading="lazy" crossorigin="anonymous">
+      </div>
+      <div class="bq-info">
+        <h3>微信扫码，或搜索「征战汉末」</h3>
+        <p>打开微信「扫一扫」对准二维码，<br>也可在微信搜索框直接搜索 <b>征战汉末</b> 进入小游戏。</p>
+        <div class="bq-actions">
+          <button class="save-qr-btn" type="button" id="saveQrBtn">保存二维码图片</button>
+        </div>
+        <div class="bq-search">微信搜一搜 · <b>征战汉末</b></div>
+        <p class="bq-tip">点击按钮即可保存；微信内也可长按二维码保存到相册</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer class="footer">
   <div class="wrap">
@@ -439,6 +495,16 @@ section{padding:80px 0}
 </div>
 
 <div class="toast" id="toast">链接已复制，发给朋友一起玩</div>
+
+<!-- 保存图片引导层 -->
+<div class="save-mask" id="saveMask" role="dialog" aria-modal="true" aria-label="保存二维码">
+  <div class="save-panel">
+    <img id="savePreview" src="" alt="《征战汉末》二维码">
+    <h4>长按图片保存到相册</h4>
+    <p>若未自动保存，请<b>长按上方二维码图片</b>，选择「保存图片」；<br>也可以截图保存后发给好友。</p>
+    <button class="save-close" type="button" id="saveClose">关闭</button>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -478,6 +544,86 @@ section{padding:80px 0}
     }, { threshold: 0.15 });
     io.observe(qr);
   }
+  /* ===== 保存二维码图片 ===== */
+  var saveBtn = document.getElementById('saveQrBtn');
+  var saveMask = document.getElementById('saveMask');
+  var savePreview = document.getElementById('savePreview');
+  var saveClose = document.getElementById('saveClose');
+  var QR_URL = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DYRpbuqCUoEsg2xX92hcSAdlnZb';
+  var qrObjectUrl = null;
+  function openPreview(url) {
+    savePreview.src = url;
+    if (saveMask) saveMask.classList.add('show');
+  }
+  function closePreview() {
+    if (saveMask) saveMask.classList.remove('show');
+  }
+  function fallbackLongPress() {
+    // 先把图片拉成 blob，避免跨域时预览失败；失败则直接用原地址
+    fetch(QR_URL).then(function (r) { return r.blob(); }).then(function (blob) {
+      if (qrObjectUrl) URL.revokeObjectURL(qrObjectUrl);
+      qrObjectUrl = URL.createObjectURL(blob);
+      openPreview(qrObjectUrl);
+      showToast('请长按图片保存到相册');
+    }).catch(function () {
+      openPreview(QR_URL);
+      showToast('请长按图片保存到相册');
+    });
+  }
+  function saveQrImage() {
+    if (!saveBtn) return;
+    var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+    var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (!isWeChat && !isMobile) {
+      fetch(QR_URL).then(function (r) {
+        if (!r.ok) throw new Error('download failed');
+        return r.blob();
+      }).then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '征战汉末-微信小游戏二维码.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+        showToast('二维码已开始下载');
+      }).catch(function () {
+        fallbackLongPress();
+      });
+      return;
+    }
+    // 手机浏览器：优先尝试系统分享/下载；微信内直接弹出长按保存
+    if (isWeChat) {
+      fallbackLongPress();
+      return;
+    }
+    fetch(QR_URL).then(function (r) { return r.blob(); }).then(function (blob) {
+      var file = null;
+      try { file = new File([blob], '征战汉末-微信小游戏二维码.png', { type: blob.type || 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: '《征战汉末》微信小游戏二维码' }).then(function () {
+          showToast('已打开保存/分享面板');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          if (qrObjectUrl) URL.revokeObjectURL(qrObjectUrl);
+          qrObjectUrl = URL.createObjectURL(blob);
+          openPreview(qrObjectUrl);
+          showToast('请长按图片保存到相册');
+        });
+      }
+      if (qrObjectUrl) URL.revokeObjectURL(qrObjectUrl);
+      qrObjectUrl = URL.createObjectURL(blob);
+      openPreview(qrObjectUrl);
+      showToast('请长按图片保存到相册');
+    }).catch(function () {
+      fallbackLongPress();
+    });
+  }
+  if (saveBtn) saveBtn.addEventListener('click', saveQrImage);
+  if (saveClose) saveClose.addEventListener('click', closePreview);
+  if (saveMask) saveMask.addEventListener('click', function (e) { if (e.target === saveMask) closePreview(); });
+
   var a = document.getElementById('copyTop');
   var b = document.getElementById('copyBottom');
   if (a) a.addEventListener('click', copyLink);
